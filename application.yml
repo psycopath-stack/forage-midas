@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: midas-core
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+    properties:
+      hibernate:
+        format_sql: true
+  datasource:
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+server:
+  port: 33400
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+    consumer:
+      bootstrap-servers: localhost:9092
+      group-id: midas-core-group
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.type.mapping: transaction:com.jpmc.midascore.foundation.Transaction
+        spring.json.trusted.packages: com.jpmc.midascore.foundation
+
+general:
+  kafka-topic: trader-updates
+
+incentive:
+  service:
+    url: http://localhost:8080/incentive
+
+logging:
+  level:
+    root: INFO
+    com.jpmc.midascore: DEBUG
